@@ -53,7 +53,45 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
 .status{color:var(--muted);font-size:.9rem;min-height:1.5em}
 .footer{text-align:center;color:#c3b8e8;font-size:.8rem;margin-top:22px}
 .hidden{display:none!important}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.moon{width:120px;height:120px;right:-5px;top:5%}.wrap{padding-top:20px}.panel{padding:18px}}
+
+/* 專屬二頭身角色與魔法動態 */
+.duel-characters{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 0 14px;text-align:center}
+.hero-card{min-width:0;padding:10px 4px 8px;border-radius:18px;background:linear-gradient(145deg,#ffffff0d,#bda4ff12);border:1px solid #d9c6ff24}
+.hero-card strong{display:block;color:#fff0fc;font-size:.9rem;margin-top:5px}
+.hero-card small{font-size:.58rem;letter-spacing:.18em;color:#9defff}
+.duel-spark{font-weight:900;color:#ffc5ed;text-shadow:0 0 15px #ff8bd4;animation:pulse 1.6s infinite}
+.chibi{height:122px;width:104px;margin:auto;position:relative;filter:drop-shadow(0 8px 10px #08051c88);animation:float 2.7s ease-in-out infinite}
+.chibi .face{position:absolute;z-index:3;width:68px;height:65px;left:18px;top:19px;border-radius:45% 45% 48% 48%;background:linear-gradient(145deg,#ffe6d8,#f5b9b6);border:3px solid #30204f;box-shadow:inset -5px -4px #d88c9b55}
+.chibi .hair{position:absolute;z-index:4;left:15px;top:8px;width:74px;height:42px;border-radius:55% 55% 25% 25%;background:linear-gradient(135deg,#29204e,#7b58a8);clip-path:polygon(0 0,100% 0,93% 70%,76% 55%,67% 100%,48% 64%,29% 95%,20% 62%,4% 80%)}
+.chibi .eye{position:absolute;top:29px;width:7px;height:11px;border-radius:50%;background:#34234d}
+.chibi .eye.left{left:17px}.chibi .eye.right{right:17px}
+.chibi .blush{position:absolute;top:43px;width:11px;height:5px;border-radius:50%;background:#f28ca6aa}
+.chibi .blush.left{left:7px}.chibi .blush.right{right:7px}
+.chibi .mouth{position:absolute;left:31px;top:47px;width:7px;height:4px;border-bottom:2px solid #a94f72;border-radius:50%}
+.chibi .body{position:absolute;z-index:2;left:27px;top:77px;width:51px;height:42px;border-radius:18px 18px 10px 10px;background:linear-gradient(135deg,#9e7de9,#4d3b89);border:3px solid #30204f}
+.chibi .body:after{content:"";position:absolute;left:17px;top:5px;width:11px;height:20px;background:#f9d5ff;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.chibi .cape{position:absolute;z-index:1;left:14px;top:68px;width:76px;height:52px;background:linear-gradient(135deg,#f08bc9,#7049b4);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.chibi .wand{position:absolute;z-index:5;right:0;top:64px;color:#a8f6ff;font-size:25px;text-shadow:0 0 12px #81f4ff;transform:rotate(15deg)}
+.rival .face{background:linear-gradient(145deg,#d9e6ff,#8ba4d5)}
+.rival .hair{background:linear-gradient(135deg,#202b55,#397c9e);clip-path:polygon(0 5%,30% 0,50% 14%,75% 0,100% 10%,92% 85%,72% 55%,53% 100%,35% 60%,10% 88%)}
+.rival .body{background:linear-gradient(135deg,#53b9c8,#34548e)}
+.rival .cape{background:linear-gradient(135deg,#4dd8e8,#394b91)}
+.rival .eye{background:#173a66}.rival .mask{position:absolute;left:8px;top:38px;width:48px;height:8px;background:#344b80;border-radius:4px;opacity:.8}
+.rival .horn{position:absolute;z-index:5;top:0;width:17px;height:25px;background:#9cf5ff;clip-path:polygon(50% 0,100% 100%,0 70%)}
+.rival .h1{left:19px;transform:rotate(-25deg)}.rival .h2{right:18px;transform:rotate(25deg)}
+.rival .orb{position:absolute;right:0;top:65px;color:#ff9cda;text-shadow:0 0 12px #ff8bd4}
+.soundbar{display:flex;justify-content:center;gap:8px;margin:-3px 0 8px}
+.soundbar button{border:1px solid #b9a6ff55;background:#ffffff0c;color:#dffaff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.78rem;cursor:pointer}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes pulse{50%{transform:scale(1.13);opacity:.65}}
+.arena{animation:arenaGlow 4s ease-in-out infinite}
+@keyframes arenaGlow{50%{box-shadow:inset 0 0 28px #b98aff20,0 0 22px #9c8aff18}}
+.choice:active{transform:scale(.94)}
+.scorebox .num{transition:transform .2s}
+.scorebox.bump .num{animation:scorePop .35s}
+@keyframes scorePop{50%{transform:scale(1.35);color:#9effd0}}
+@media(max-width:420px){.chibi{transform:scale(.88);transform-origin:bottom center;height:112px}.duel-characters{gap:3px}}
+\n@media(max-width:760px){.layout{grid-template-columns:1fr}.moon{width:120px;height:120px;right:-5px;top:5%}.wrap{padding-top:20px}.panel{padding:18px}}
 </style>
 </head>
 <body>
@@ -75,6 +113,12 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
 </section>
 <section class="panel">
 <div class="battle-top"><h2 style="margin:0">⚔️ 星月對決</h2><span class="badge" id="roundBadge">尚未開始</span></div>
+<div class="duel-characters" aria-label="角色對決">
+<div class="hero-card"><div class="chibi hero" aria-label="星月見習法師"><div class="cape"></div><div class="hair"></div><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="blush left"></i><i class="blush right"></i><b class="mouth"></b></div><div class="body"><i></i></div><div class="wand">✦</div></div><strong id="heroName">星月見習法師</strong><small>MOONLIGHT MAGE</small></div>
+<div class="duel-spark">✧ VS ✧</div>
+<div class="hero-card"><div class="chibi rival" aria-label="魔法傀儡"><div class="horn h1"></div><div class="horn h2"></div><div class="hair"></div><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="mask"></i><b class="mouth"></b></div><div class="body"><i></i></div><div class="orb">✦</div></div><strong>星核魔法傀儡</strong><small>ARCANE GOLEM</small></div>
+</div>
+<div class="soundbar"><button id="soundBtn" type="button">♫ 音效：開</button><button id="musicBtn" type="button">♪ 音樂：開</button></div>
 <div class="score">
 <div class="scorebox"><div class="num" id="playerScore">0</div><span id="playerLabel">冒險者</span></div><div class="colon">:</div>
 <div class="scorebox"><div class="num" id="computerScore">0</div><span>魔法傀儡</span></div>
@@ -104,14 +148,23 @@ function setChoices(on){choices.forEach(b=>b.disabled=!on)}
 function score(){ $('playerScore').textContent=game.p;$('computerScore').textContent=game.c;$('roundBadge').textContent=game.active?`第 ${game.round} 回合`:'戰鬥結束';}
 function start(){
  game={active:true,name:$('mageName').value.trim()||'無名法師',gear:document.querySelector('input[name="gear"]:checked').value,p:0,c:0,round:1,hookUsed:false,dragonAgainst:null,illusionUsed:false,insight:false};
- $('playerLabel').textContent=game.name;$('playerHand').textContent='✧';$('computerHand').textContent='✧';$('arenaMessage').textContent=`${game.name}，你的試煉開始了！`;
+ $('playerLabel').textContent=game.name;$('heroName').textContent=game.name;$('playerHand').textContent='✧';$('computerHand').textContent='✧';$('arenaMessage').textContent=`${game.name}，你的試煉開始了！`;
  $('log').innerHTML='';log(`歡迎大法師 ${game.name}！你裝備了【${gearNames[game.gear]}】。`,'skill');log('先獲得 5 勝即可贏得競技場。');
  $('setupStatus').textContent=`目前裝備：${gearNames[game.gear]}`;$('status').textContent='選擇石頭、剪刀或布，施展你的第一個咒語！';
  $('againBtn').classList.add('hidden');setChoices(true);score();
 }
+let audioCtx=null, soundOn=true, musicOn=true, musicTimer=null, musicStep=0;
+function audio(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function tone(freq,duration=.16,type='sine',volume=.045,delay=0){if(!soundOn)return;const a=audio(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(freq,a.currentTime+delay);g.gain.setValueAtTime(.0001,a.currentTime+delay);g.gain.exponentialRampToValueAtTime(volume,a.currentTime+delay+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+delay+duration);o.connect(g);g.connect(a.destination);o.start(a.currentTime+delay);o.stop(a.currentTime+delay+duration+.03)}
+function sfx(kind){if(!soundOn)return;const notes=kind==='win'?[523,659,784,1047]:kind==='lose'?[330,277,220]:kind==='draw'?[440,440]:[587,740,880];notes.forEach((n,i)=>tone(n,.19,'triangle',.04,i*.09))}
+const melody=[523,659,784,659,587,698,880,698,523,659,784,988,880,784,659,587];
+function startMusic(){if(!musicOn||musicTimer)return;musicTimer=setInterval(()=>{if(!musicOn)return;const n=melody[musicStep++%melody.length];const a=audio();const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=n;g.gain.value=.012;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.32);o.stop(a.currentTime+.34)},390)}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
+$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=`♫ 音效：${soundOn?'開':'關'}`;if(soundOn)sfx('win')});
+$('musicBtn').addEventListener('click',()=>{musicOn=!musicOn;$('musicBtn').textContent=`♪ 音樂：${musicOn?'開':'關'}`;if(musicOn){audio();startMusic()}else stopMusic()});
 function play(player){
  if(!game.active)return;
- const computer=['石頭','剪刀','布'][Math.floor(Math.random()*3)];
+ audio();startMusic();const computer=['石頭','剪刀','布'][Math.floor(Math.random()*3)];
  $('playerHand').textContent=icons[player];$('computerHand').textContent=icons[computer];
  let message='',kind='';
  if(game.gear==='cloak'&&game.insight){log(`幻影斗篷預見了未來：電腦出了【${computer}】！`,'skill');game.insight=false}
@@ -126,10 +179,10 @@ function play(player){
   else if(game.gear==='cloak'&&!game.illusionUsed){message='幻影斗篷留下殘影！抵銷敗場，並預見下一回合。';kind='skill';game.illusionUsed=true;game.insight=true}
   else{game.c++;message='魔法傀儡得分了！下回合再扳回來。';kind='bad';if(game.gear==='dragon'){game.dragonAgainst=computer;log(`龍甲已適應【${computer}】，若下回合電腦再出同樣的拳，將抵銷敗場。`,'skill')}}
  }
- $('arenaMessage').textContent=message;$('status').textContent=`你出了${player}，電腦出了${computer}。`;
+ $('arenaMessage').textContent=message;sfx(kind==='good'||kind==='skill'?'win':kind==='bad'?'lose':'draw');$('status').textContent=`你出了${player}，電腦出了${computer}。`;
  log(`第 ${game.round} 回合｜你：${player}／電腦：${computer}。${message}`,kind);
- game.round++;score();
- if(game.p>=5||game.c>=5){game.active=false;setChoices(false);$('roundBadge').textContent='戰鬥結束';$('arenaMessage').textContent=game.p>=5?`勝利！${game.name} 成為競技場冠軍！`:'這次由魔法傀儡勝出，再修練後回來挑戰吧！';$('status').textContent=`最終比分：${game.p} : ${game.c}`;log(game.p>=5?'🎉 恭喜！你贏得了魔法競技場！':'💫 挑戰結束，下一次一定能更強！',game.p>=5?'good':'bad');$('againBtn').classList.remove('hidden')}
+ game.round++;score();const scored=game.p>Number($('playerScore').dataset.old||0)||game.c>Number($('computerScore').dataset.old||0);$('playerScore').dataset.old=game.p;$('computerScore').dataset.old=game.c;if(scored){const box=game.p>Number($('playerScore').dataset.old||0)?$('playerScore').parentElement:$('computerScore').parentElement;box.classList.remove('bump');void box.offsetWidth;box.classList.add('bump')}
+ if(game.p>=5||game.c>=5){sfx(game.p>=5?'win':'lose');stopMusic();game.active=false;setChoices(false);$('roundBadge').textContent='戰鬥結束';$('arenaMessage').textContent=game.p>=5?`勝利！${game.name} 成為競技場冠軍！`:'這次由魔法傀儡勝出，再修練後回來挑戰吧！';$('status').textContent=`最終比分：${game.p} : ${game.c}`;log(game.p>=5?'🎉 恭喜！你贏得了魔法競技場！':'💫 挑戰結束，下一次一定能更強！',game.p>=5?'good':'bad');$('againBtn').classList.remove('hidden')}
 }
 $('startBtn').addEventListener('click',start);choices.forEach(b=>b.addEventListener('click',()=>play(b.dataset.choice)));$('againBtn').addEventListener('click',start);
 </script>
